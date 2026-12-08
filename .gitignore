@@ -38,6 +38,7 @@ yarn-error.*
 *serviceAccount*.json
 google-services.json
 GoogleService-Info.plist
+echo src/database
 
 # typescript
 *.tsbuildinfo
