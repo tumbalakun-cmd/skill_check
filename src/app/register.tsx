@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import {
+  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -10,17 +11,47 @@ import {
   View,
 } from 'react-native';
 import { router } from 'expo-router';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../database/firebaseConfig';
+import { getFirebaseAuthErrorMessage } from '../database/firebaseAuthErrors';
+
+const PLACEHOLDER_COLOR = '#706E68';
 
 export default function RegisterScreen() {
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [message, setMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
   function handleBackToLogin() {
     router.replace('/');
   }
 
-  function handleRegister() {
-    router.replace('/home');
+  async function handleRegister() {
+    if (isLoading) return;
+
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !password) {
+      setMessage('Enter your email and password to continue.');
+      return;
+    }
+
+    if (password.length < 6) {
+      setMessage('Password must be at least 6 characters long.');
+      return;
+    }
+
+    setIsLoading(true);
+    setMessage('');
+
+    try {
+      await createUserWithEmailAndPassword(auth, trimmedEmail, password);
+      router.replace('/home');
+    } catch (error) {
+      setMessage(getFirebaseAuthErrorMessage(error));
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -31,92 +62,114 @@ export default function RegisterScreen() {
       <StatusBar style="dark" />
 
       <ScrollView
+        contentContainerClassName="flex-grow w-full max-w-lg self-center px-7 pt-6 pb-7"
         contentContainerStyle={{
           flexGrow: 1,
           width: '100%',
           maxWidth: 520,
           alignSelf: 'center',
-          paddingHorizontal: 28,
-          paddingTop: 24,
-          paddingBottom: 28,
         }}
         keyboardShouldPersistTaps="handled"
       >
         {/* Intro */}
-        <View className="mt-[76px] mb-[34px]">
-          <Text className="text-[42px] font-bold leading-[47px] text-on-surface">
+        <View className="mt-20 mb-8">
+          <Text className="text-display font-bold font-sans text-ink">
             {'Create your\nnew account.'}
           </Text>
         </View>
 
         {/* Input Form Container */}
         <View className="w-full">
-          <Text className="mb-[9px] text-[13px] font-semibold text-on-surface">
-            Username
+          <Text className="mb-2 text-label-md font-sans text-ink">
+            Email
           </Text>
 
           <TextInput
-            accessibilityLabel="Username"
+            accessibilityLabel="Email"
             autoCapitalize="none"
+            autoComplete="email"
             autoCorrect={false}
-            onChangeText={setUsername}
-            placeholder="Enter your username"
-            placeholderTextColor="#8B918A"
+            editable={!isLoading}
+            keyboardType="email-address"
+            onChangeText={(value) => {
+              setEmail(value);
+              setMessage('');
+            }}
+            placeholder="Enter your email"
+            placeholderTextColor={PLACEHOLDER_COLOR}
             returnKeyType="next"
-            className="mb-[22px] min-h-[54px] rounded-xl border border-outline-variant bg-surface-container-lowest px-4 text-[15px] text-on-surface"
-            value={username}
+            textContentType="emailAddress"
+            className="mb-5 h-14 rounded-xl border border-border-subtle bg-surface-lowest px-4 text-body-md font-sans text-ink"
+            value={email}
           />
 
           <View className="flex-row justify-between">
-            <Text className="mb-[9px] text-[13px] font-semibold text-on-surface">
+            <Text className="mb-2 text-label-md font-sans text-ink">
               Password
             </Text>
           </View>
 
-          <View className="min-h-[54px] flex-row items-center rounded-xl border border-outline-variant bg-surface-container-lowest">
+          <View className="h-14 flex-row items-center rounded-xl border border-border-subtle bg-surface-lowest">
             <TextInput
               accessibilityLabel="Password"
               autoCapitalize="none"
+              autoComplete="new-password"
+              editable={!isLoading}
               secureTextEntry
-              onChangeText={setPassword}
+              onChangeText={(value) => {
+                setPassword(value);
+                setMessage('');
+              }}
               onSubmitEditing={handleRegister}
               placeholder="Enter your password"
-              placeholderTextColor="#8B918A"
+              placeholderTextColor={PLACEHOLDER_COLOR}
               returnKeyType="done"
-              className="min-h-[52px] flex-1 pl-4 text-[15px] text-on-surface"
+              textContentType="newPassword"
+              className="h-full flex-1 px-4 text-body-md font-sans text-ink"
               value={password}
             />
           </View>
+
+          {/* Validation Message */}
+          <Text
+            accessibilityLiveRegion="polite"
+            className="min-h-9 pt-2 text-body-sm font-sans text-error"
+          >
+            {message}
+          </Text>
         </View>
 
         {/* Action Buttons */}
-        <View className="w-full mt-6">
+        <View className="w-full mt-1">
           <Pressable
             accessibilityRole="button"
+            disabled={isLoading}
             onPress={handleRegister}
-            className="min-h-[56px] flex-row items-center justify-center rounded-xl bg-primary active:opacity-85"
+            className="h-14 flex-row items-center justify-center rounded-xl bg-primary active:opacity-85 disabled:opacity-60"
           >
-            <Text className="text-[15px] font-bold text-on-primary">
-              Register
-            </Text>
-            <Text className="absolute right-5 text-[20px] text-on-primary">
-              →
-            </Text>
+            {isLoading ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Text className="text-label-lg font-bold font-sans text-ink-on-dark">
+                Register →
+              </Text>
+            )}
           </Pressable>
 
           <Pressable
             accessibilityRole="button"
+            disabled={isLoading}
             onPress={handleBackToLogin}
-            className="mt-3 min-h-[56px] flex-row items-center justify-center rounded-xl border border-outline-variant bg-surface-container-lowest active:bg-surface-container-low"
+            className="mt-3 h-14 flex-row items-center justify-center rounded-xl border border-border-subtle bg-surface-lowest active:bg-surface-low"
           >
-            <Text className="text-[15px] font-bold text-on-surface">
+            <Text className="text-label-lg font-bold font-sans text-ink">
               Back to Log in
             </Text>
           </Pressable>
         </View>
 
         {/* Footer */}
-        <Text className="mt-auto pt-10 text-center text-[12px] text-slate">
+        <Text className="mt-auto pt-10 text-center text-body-sm font-sans text-slate">
           A little progress, when in mood.
         </Text>
       </ScrollView>

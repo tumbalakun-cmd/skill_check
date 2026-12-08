@@ -63,27 +63,26 @@ export default function HomeScreen() {
       : courses.filter((course) => course.category === activeCategory);
 
   return (
-    <View className="flex-1 bg-[#fdf9f1]">
-      <StatusBar style="dark" />
+    <View className="flex-1 bg-background">
 
       {/* Header */}
-      <View className="h-16 px-5 flex-row items-center justify-between bg-[#fdf9f1] border-b border-[#eeeae2]">
+      <View className="h-20 px-5 flex-row items-center justify-between bg-surface border-b border-surface-high">
         <View className="flex-row items-center gap-2">
-          <View className="w-9 h-9 rounded-xl bg-[#396660] items-center justify-center">
-            <Text className="text-white text-lg font-bold">S</Text>
+          <View className="w-10 h-9 rounded-xl bg-secondary items-center justify-center">
+            <Text className="font-sans text-lg font-bold text-ink-on-dark">S</Text>
           </View>
-          <Text className="text-lg font-bold text-[#1c1c17]">Skill Check</Text>
+          <Text className="font-sans text-lg font-bold text-ink">Skill Check</Text>
         </View>
 
         <View className="flex-row items-center gap-4">
-          <Text className="text-sm font-semibold text-[#464742]">Home</Text>
+          <Text className="font-sans text-sm font-semibold text-ink-muted">Home</Text>
           <Pressable
             onPress={handleLogout}
-            className="w-9 h-9 rounded-full bg-[#e6e2db] items-center justify-center"
+            className="w-9 h-9 rounded-full bg-surface-highest items-center justify-center"
             accessibilityRole="button"
             accessibilityLabel="Log out"
           >
-            <Text className="text-sm font-bold text-[#1c1c17]">AD</Text>
+            <Text className="font-sans text-sm font-bold text-ink">AD</Text>
           </Pressable>
         </View>
       </View>
@@ -97,10 +96,10 @@ export default function HomeScreen() {
         <View className="px-5 pt-5 pb-3">
           <View className="flex-row items-center justify-between">
             <View className="flex-1 pr-2">
-              <Text className="text-[11px] font-bold tracking-widest text-[#66675f]">
+              <Text className="font-sans text-label-sm font-bold tracking-widest text-slate">
                 DASHBOARD
               </Text>
-              <Text className="mt-1 text-[26px] leading-8 font-bold text-[#1c1c17]">
+              <Text className="mt-1 font-sans text-headline-lg-mobile font-bold text-ink">
                 Welcome back, ...
               </Text>
             </View>
@@ -109,20 +108,20 @@ export default function HomeScreen() {
 
         {/* Metrics */}
         <View className="px-5 py-2">
-          <View className="flex-row items-center rounded-xl bg-white px-2 py-4">
+          <View className="flex-row items-center rounded-xl bg-surface-lowest px-2 py-4">
             <View className="flex-1 items-center">
-              <Text className="text-xl font-bold text-[#1c1c17]">12</Text>
-              <Text className="mt-1 text-[10px] text-[#66675f]">Skills Checked</Text>
+              <Text className="font-sans text-xl font-bold text-ink">12</Text>
+              <Text className="mt-1 font-sans text-[10px] text-slate">Skills Checked</Text>
             </View>
-            <View className="h-9 w-px bg-[#ece8e0]" />
+            <View className="h-9 w-px bg-surface-high" />
             <View className="flex-1 items-center">
-              <Text className="text-xl font-bold text-[#396660]">92%</Text>
-              <Text className="mt-1 text-[10px] text-[#66675f]">Avg Accuracy</Text>
+              <Text className="font-sans text-xl font-bold text-secondary">92%</Text>
+              <Text className="mt-1 font-sans text-[10px] text-slate">Avg Accuracy</Text>
             </View>
-            <View className="h-9 w-px bg-[#ece8e0]" />
+            <View className="h-9 w-px bg-surface-high" />
             <View className="flex-1 items-center">
-              <Text className="text-xl font-bold text-[#1c1c17]">4</Text>
-              <Text className="mt-1 text-[10px] text-[#66675f]">Certificates</Text>
+              <Text className="font-sans text-xl font-bold text-ink">4</Text>
+              <Text className="mt-1 font-sans text-[10px] text-slate">Certificates</Text>
             </View>
           </View>
         </View>
@@ -130,9 +129,9 @@ export default function HomeScreen() {
         {/* Continue learning */}
         <View className="pt-5">
           <View className="px-5 mb-3 flex-row items-center justify-between">
-            <Text className="text-lg font-bold text-[#1c1c17]">Continue learning</Text>
+            <Text className="font-sans text-headline-sm font-bold text-ink">Continue learning</Text>
             <Pressable>
-              <Text className="text-xs font-bold text-[#396660]">View all  ›</Text>
+              <Text className="font-sans text-label-md font-bold text-secondary">View all  ›</Text>
             </Pressable>
           </View>
 
@@ -141,64 +140,64 @@ export default function HomeScreen() {
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}
           >
-            <View className="w-[270px] rounded-xl bg-white p-3">
-              <View className="h-32 overflow-hidden rounded-lg bg-[#ece8e0]">
+            <View className="w-[270px] rounded-xl bg-surface-lowest p-3">
+              <View className="h-32 overflow-hidden rounded-lg bg-surface-high">
 
-                <View className="absolute left-2 top-2 rounded-full bg-[#1c1c1a] px-2 py-1">
-                  <Text className="text-[10px] font-semibold text-white">Module 4 of 6</Text>
+                <View className="absolute left-2 top-2 rounded-full bg-primary-dark px-2 py-1">
+                  <Text className="font-sans text-[10px] font-semibold text-ink-on-dark">Module 4 of 6</Text>
                 </View>
-                <View className="absolute bottom-2 right-2 rounded-full bg-white/95 px-2 py-1">
-                  <Text className="text-[10px] font-semibold text-[#1c1c17]">◷ 12 min left</Text>
+                <View className="absolute bottom-2 right-2 rounded-full bg-surface-lowest/95 px-2 py-1">
+                  <Text className="font-sans text-[10px] font-semibold text-ink">◷ 12 min left</Text>
                 </View>
               </View>
               <View className="mt-3">
                 <View className="flex-row justify-between">
-                  <Text className="text-[10px] font-bold uppercase tracking-wider text-[#396660]">
+                  <Text className="font-sans text-[10px] font-bold uppercase tracking-wider text-secondary">
                     Design Systems
                   </Text>
-                  <Text className="text-[10px] text-[#66675f]">65%</Text>
+                  <Text className="font-sans text-[10px] text-slate">65%</Text>
                 </View>
-                <Text className="mt-1 text-sm font-bold text-[#1c1c17]">
+                <Text className="mt-1 font-sans text-label-lg font-bold text-ink">
                   Mastering Product Design
                 </Text>
-                <View className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#e6e2db]">
-                  <View className="h-full w-[65%] rounded-full bg-[#396660]" />
+                <View className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-highest">
+                  <View className="h-full w-[65%] rounded-full bg-secondary" />
                 </View>
               </View>
               <Pressable 
                 onPress={handleCoursePress}
-                className="mt-3 h-10 flex-row items-center justify-center rounded-lg bg-[#1c1c1a]"
+                className="mt-3 h-10 flex-row items-center justify-center rounded-lg bg-primary-dark"
               >
-                <Text className="text-xs font-bold text-white">Resume Assessment  →</Text>
+                <Text className="font-sans text-label-md font-bold text-ink-on-dark">Resume Assessment  →</Text>
               </Pressable>
             </View>
 
-            <View className="w-[270px] rounded-xl bg-white p-3">
-              <View className="h-32 overflow-hidden rounded-lg bg-[#ece8e0]">
+            <View className="w-[270px] rounded-xl bg-surface-lowest p-3">
+              <View className="h-32 overflow-hidden rounded-lg bg-surface-high">
 
-                <View className="absolute left-2 top-2 rounded-full bg-[#1c1c1a] px-2 py-1">
-                  <Text className="text-[10px] font-semibold text-white">Module 2 of 5</Text>
+                <View className="absolute left-2 top-2 rounded-full bg-primary-dark px-2 py-1">
+                  <Text className="font-sans text-[10px] font-semibold text-ink-on-dark">Module 2 of 5</Text>
                 </View>
-                <View className="absolute bottom-2 right-2 rounded-full bg-white/95 px-2 py-1">
-                  <Text className="text-[10px] font-semibold text-[#1c1c17]">◷ 15 min test</Text>
+                <View className="absolute bottom-2 right-2 rounded-full bg-surface-lowest/95 px-2 py-1">
+                  <Text className="font-sans text-[10px] font-semibold text-ink">◷ 15 min test</Text>
                 </View>
               </View>
               <View className="mt-3">
                 <View className="flex-row justify-between">
-                  <Text className="text-[10px] font-bold uppercase tracking-wider text-[#396660]">
+                  <Text className="font-sans text-[10px] font-bold uppercase tracking-wider text-secondary">
                     Quantitative
                   </Text>
-                  <Text className="text-[10px] text-[#66675f]">40%</Text>
+                  <Text className="font-sans text-[10px] text-slate">40%</Text>
                 </View>
-                <Text className="mt-1 text-sm font-bold text-[#1c1c17]">
+                <Text className="mt-1 font-sans text-label-lg font-bold text-ink">
                   Advanced Data Analysis
                 </Text>
-                <View className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#e6e2db]">
-                  <View className="h-full w-[40%] rounded-full bg-[#396660]" />
+                <View className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-highest">
+                  <View className="h-full w-[40%] rounded-full bg-secondary" />
                 </View>
               </View>
-              <Pressable className="mt-3 h-10 flex-row items-center justify-center rounded-lg bg-[#1c1c1a]">
-                <Text className="text-xs font-bold text-white">Resume Assessment  →</Text>
+              <Pressable className="mt-3 h-10 flex-row items-center justify-center rounded-lg bg-primary-dark">
+                <Text className="font-sans text-label-md font-bold text-ink-on-dark">Resume Assessment  →</Text>
               </Pressable>
             </View>
           </ScrollView>
@@ -206,35 +205,35 @@ export default function HomeScreen() {
 
         {/* Daily challenge */}
         <View className="px-5 pt-5">
-          <Pressable className="flex-row items-center gap-3 rounded-xl bg-[#f7f3eb] p-4">
-            <View className="h-10 w-10 items-center justify-center rounded-xl bg-[#396660]">
-              <Text className="text-xl font-bold text-white">ϟ</Text>
+          <Pressable className="flex-row items-center gap-3 rounded-xl bg-surface-low p-4">
+            <View className="h-10 w-10 items-center justify-center rounded-xl bg-secondary">
+              <Text className="font-sans text-xl font-bold text-ink-on-dark">ϟ</Text>
             </View>
             <View className="flex-1">
               <View className="flex-row items-center gap-2">
-                <Text className="text-[10px] font-bold uppercase tracking-wider text-[#396660]">
+                <Text className="font-sans text-[10px] font-bold uppercase tracking-wider text-secondary">
                   Daily Diagnostic
                 </Text>
-                <Text className="rounded bg-[#ffdcc3] px-1.5 py-0.5 text-[10px] font-bold text-[#6e3900]">
+                <Text className="rounded bg-tertiary-peach px-1.5 py-0.5 font-sans text-[10px] font-bold text-tertiary-brown">
                   +50 XP
                 </Text>
               </View>
-              <Text className="mt-1 text-sm font-bold text-[#1c1c17]">
+              <Text className="mt-1 font-sans text-label-lg font-bold text-ink">
                 Figma Prototyping Speed Test
               </Text>
-              <Text className="mt-1 text-xs leading-4 text-[#66675f]">
+              <Text className="mt-1 font-sans text-body-sm text-slate">
                 5 quick questions on auto-layout tokens and component variants.
               </Text>
             </View>
-            <Text className="text-lg text-[#1c1c17]">›</Text>
+            <Text className="font-sans text-lg text-ink">›</Text>
           </Pressable>
         </View>
 
         {/* Explore skills */}
         <View className="pt-7">
           <View className="mb-4 flex-row items-center justify-between px-5">
-            <Text className="text-lg font-bold text-[#1c1c17]">Explore new skill</Text>
-            <Text className="text-[10px] font-medium text-[#66675f]">64 assessments available</Text>
+            <Text className="font-sans text-headline-sm font-bold text-ink">Explore new skill</Text>
+            <Text className="font-sans text-[10px] font-medium text-slate">64 assessments available</Text>
           </View>
 
           <ScrollView
@@ -249,12 +248,12 @@ export default function HomeScreen() {
                   key={category}
                   onPress={() => setActiveCategory(category)}
                   className={`rounded-full px-4 py-2 ${
-                    selected ? 'bg-[#1c1c1a]' : 'bg-white'
+                    selected ? 'bg-primary-dark' : 'bg-surface-lowest'
                   }`}
                 >
                   <Text
-                    className={`text-xs font-semibold ${
-                      selected ? 'text-white' : 'text-[#66675f]'
+                    className={`font-sans text-label-md font-semibold ${
+                      selected ? 'text-ink-on-dark' : 'text-slate'
                     }`}
                   >
                     {category}
@@ -270,23 +269,23 @@ export default function HomeScreen() {
                 key={course.title}
                 className="mb-3 w-1/2 px-1.5"
               >
-                <View className="rounded-xl bg-white p-2.5">
-                  <View className="h-24 overflow-hidden rounded-lg bg-[#ece8e0]">
-                    <View className="absolute right-1.5 top-1.5 rounded-full bg-white/95 px-2 py-1">
-                      <Text className="text-[9px] font-bold text-[#396660]">✓ Check</Text>
+                <View className="rounded-xl bg-surface-lowest p-2.5">
+                  <View className="h-24 overflow-hidden rounded-lg bg-surface-high">
+                    <View className="absolute right-1.5 top-1.5 rounded-full bg-surface-lowest/95 px-2 py-1">
+                      <Text className="font-sans text-[9px] font-bold text-secondary">✓ Check</Text>
                     </View>
                   </View>
                   <View className="mt-2">
                     <View className="flex-row items-center gap-1">
-                      <Text className="rounded bg-[#f1ede6] px-1.5 py-1 text-[9px] text-[#464742]">
+                      <Text className="rounded bg-surface-container px-1.5 py-1 font-sans text-[9px] text-ink-muted">
                         {course.level}
                       </Text>
-                      <Text className="text-[10px] text-[#66675f]">• {course.duration}</Text>
+                      <Text className="font-sans text-[10px] text-slate">• {course.duration}</Text>
                     </View>
-                    <Text className="mt-2 text-xs font-bold leading-4 text-[#1c1c17]">
+                    <Text className="mt-2 font-sans text-label-md font-bold text-ink">
                       {course.title}
                     </Text>
-                    <Text className="mt-1 text-[10px] text-[#66675f]">{course.tests}</Text>
+                    <Text className="mt-1 font-sans text-[10px] text-slate">{course.tests}</Text>
                   </View>
                 </View>
               </Pressable>
@@ -296,22 +295,25 @@ export default function HomeScreen() {
       </ScrollView>
 
       {/* Bottom navigation */}
-      <View className="absolute bottom-0 left-0 right-0 h-[76px] flex-row items-center justify-around border-t border-[#eeeae2] bg-white px-2">
+      <View className="absolute bottom-0 left-0 right-0 h-[76px] flex-row items-center justify-around border-t border-surface-high bg-surface-lowest px-2">
         <Pressable className="w-16 items-center gap-1">
-          <Text className="text-xl text-[#1c1c17]">⌂</Text>
-          <Text className="text-[10px] font-bold text-[#1c1c17]">Home</Text>
+          <Text className="font-sans text-xl text-ink">⌂</Text>
+          <Text className="font-sans text-[10px] font-bold text-ink">Home</Text>
         </Pressable>
         <Pressable className="w-16 items-center gap-1">
-          <Text className="text-xl text-[#66675f]">⌕</Text>
-          <Text className="text-[10px] text-[#66675f]">Explore</Text>
+          <Text className="font-sans text-xl text-slate">⌕</Text>
+          <Text className="font-sans text-[10px] text-slate">Explore</Text>
         </Pressable>
         <Pressable className="w-16 items-center gap-1">
-          <Text className="text-xl text-[#66675f]">▤</Text>
-          <Text className="text-[10px] text-[#66675f]">Assessment</Text>
+          <Text className="font-sans text-xl text-slate">▤</Text>
+          <Text className="font-sans text-[10px] text-slate">Assessment</Text>
         </Pressable>
-        <Pressable className="w-16 items-center gap-1">
-          <Text className="text-xl text-[#66675f]">♙</Text>
-          <Text className="text-[10px] text-[#66675f]">Profile</Text>
+        <Pressable 
+          onPress={handleLogout}
+          className="w-16 items-center gap-1">
+        
+          <Text className="font-sans text-xl text-slate">♙</Text>
+          <Text className="font-sans text-[10px] text-slate">Profile</Text>
         </Pressable>
       </View>
     </View>
